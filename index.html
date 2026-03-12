@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🙏 Happy Ram Navami 🙏</title>
+    <style>
+        /* =========================================
+           1. PREMIUM ANIMATED BACKGROUND
+        ========================================== */
+        body {
+            font-family: 'Poppins', 'Arial', sans-serif;
+            margin: 0;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; 
+            background: linear-gradient(-45deg, #2b0000, #ff4e00, #ec9f05, #6a0000);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* =========================================
+           2. FIREWORKS CANVAS (Patakho Ke Liye)
+        ========================================== */
+        #fireworksCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none; /* Taki button click ho sake */
+        }
+
+        /* =========================================
+           3. MAIN GLASSMORPHISM CARD 
+        ========================================== */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            max-width: 420px;
+            width: 100%;
+            padding: 25px 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* =========================================
+           4. TEXT AUR IMAGE STYLING
+        ========================================== */
+        .watermark {
+            font-size: 26px;
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-shadow: 0px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .animated-image {
+            width: 100%;
+            max-width: 270px;
+            border-radius: 20px;
+            border: 3px solid #ff9800;
+            box-shadow: 0px 0px 25px rgba(255, 102, 0, 0.7);
+            animation: pulseGlow 2s infinite alternate ease-in-out;
+        }
+        @keyframes pulseGlow {
+            0% { transform: scale(0.96); box-shadow: 0px 0px 15px rgba(255, 102, 0, 0.5); }
+            100% { transform: scale(1.04); box-shadow: 0px 0px 35px rgba(255, 102, 0, 1); }
+        }
+
+        .greeting-msg {
+            font-size: 18px;
+            color: #333;
+            font-weight: bold;
+            margin: 20px 0 10px;
+            line-height: 1.4;
+        }
+        .sender-name {
+            font-size: 34px;
+            color: #d50000;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        /* =========================================
+           5. INPUT BOX AUR BUTTON
+        ========================================== */
+        .input-box {
+            width: 85%;
+            padding: 14px;
+            font-size: 18px;
+            border: 2px solid #FF8C00;
+            border-radius: 30px;
+            margin-bottom: 15px;
+            text-align: center;
+            outline: none;
+            font-weight: bold;
+            color: #b71c1c;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 95%;
+            box-shadow: 0px 8px 20px rgba(37, 211, 102, 0.5);
+            animation: bounceBtn 2s infinite;
+        }
+        @keyframes bounceBtn {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-3px); }
+        }
+
+        /* =========================================
+           6. UPI REWARD TEXT (Naya Feature)
+        ========================================== */
+        .upi-reward {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e8f5e9;
+            color: #1b5e20;
+            font-size: 15px;
+            font-weight: bold;
+            border: 2px dashed #4caf50;
+            border-radius: 12px;
+            animation: blinkReward 1s infinite alternate;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+        @keyframes blinkReward {
+            0% { transform: scale(0.98); background-color: #e8f5e9; box-shadow: 0px 0px 5px #4caf50; }
+            100% { transform: scale(1.02); background-color: #c8e6c9; box-shadow: 0px 0px 15px #4caf50; }
+        }
+
+        .music-indicator {
+            font-size: 11px;
+            color: #555;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Continuous chalne wala Music -->
+    <audio id="bgMusic" loop>
+        <source src="ram-dhun.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Patakho (Fireworks) ke liye Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Main Card -->
+    <div class="container">
+        
+        <div class="watermark">॥ जय श्री राम ॥</div>
+
+        <!-- Aapki Image -->
+        <img src="illustration-of-lord-rama-for-happy-ram-navami-celebration-free-vector.png" 
+             alt="Ram Navami" 
+             class="animated-image"
+             onerror="this.src='https://i.imgur.com/Qv9X2K3.png';">
+        
+        <div class="greeting-msg" id="greetingMessage">
+            Aapko aur Aapke Parivar ko<br>
+            <span style="font-size: 26px; color: #ff5722; font-weight: 900; text-shadow: 1px 1px 2px #ccc;">Happy Ram Navami!</span>
+        </div>
+
+        <!-- Naam Likhne ka Box -->
+        <input type="text" id="nameInput" class="input-box" placeholder="✏️ Apna Naam Yahan Likhein..." autocomplete="off">
+        
+        <!-- Direct WhatsApp Share Button -->
+        <button class="btn-whatsapp" onclick="shareDirectToWhatsApp()">
+            📱 Direct WhatsApp Par Bhejein
+        </button>
+
+        <!-- UPI REWARD BOX -->
+        <div class="upi-reward">
+            🎁 10 logo ko share karne par UPI par ₹100 paye! 💸
+        </div>
+
+        <div class="music-indicator">🎵 (Screen par touch karte hi music aur patakhe shuru)</div>
+    </div>
+
+    <script>
+        // ==========================================
+        // PATAKHO (FIREWORKS) KI JAVASCRIPT
+        // ==========================================
+        const canvas = document.getElementById("fireworksCanvas");
+        const ctx = canvas.getContext("2d");
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const colors =['#FFD700', '#FF4500', '#FF1493', '#00FF00', '#00FFFF', '#FFFFFF'];
+
+        function createFirework(x, y) {
+            const particleCount = 40 + Math.random() * 30;
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: x,
+                    y: y,
+                    speed: Math.random() * 5 + 2,
+                    angle: Math.random() * Math.PI * 2,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 3 + 1,
+                    life: 80 + Math.random() * 40,
+                    decay: 0.95 + Math.random() * 0.05
+                });
+            }
+        }
+
+        function animateFireworks() {
+            requestAnimationFrame(animateFireworks);
+            
+            // Piche ka background na chhupe isliye special effect
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.globalCompositeOperation = "lighter";
+
+            // Random jagah par patakhe futne ka time set karna
+            if (Math.random() < 0.05) { 
+                createFirework(
+                    Math.random() * canvas.width, 
+                    Math.random() * (canvas.height * 0.6) // Upar ke hisse me futenge
+                );
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                p.speed *= 0.98; // Hawa ka dabav (Friction)
+                p.y += 1.5; // Niche girne ki speed (Gravity)
+                p.x += Math.cos(p.angle) * p.speed;
+                p.y += Math.sin(p.angle) * p.speed;
+                p.life--;
+                p.size *= p.decay;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+
+                // Agar patakha khatam ho jaye to use hata do
+                if (p.life <= 0 || p.size <= 0.1) {
+                    particles.splice(i, 1);
+                }
+            }
+        }
+        animateFireworks();
+
+        // Canvas size ko mobile screen ke hisab se set karna
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // ==========================================
+        // BAARI KI SCRIPT (MUSIC & WHATSAPP SHARE)
+        // ==========================================
+        
+        // Touch karne par music chalega
+        document.body.addEventListener('click', function() {
+            let music = document.getElementById('bgMusic');
+            if (music.paused) {
+                music.play();
+            }
+        });
+
+        // URL se naam dikhana
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('name');
+            
+            if (senderName) {
+                let decodedName = decodeURIComponent(senderName);
+                document.getElementById('greetingMessage').innerHTML = 
+                    "<span class='sender-name'>" + decodedName + "</span> ki taraf se aapko <br><span style='font-size: 26px; color: #ff5722; font-weight: 900;'>Happy Ram Navami!</span>";
+            }
+        };
+
+        // WhatsApp Share
+        function shareDirectToWhatsApp() {
+            let userName = document.getElementById('nameInput').value.trim();
+            
+            if (userName === "") {
+                alert("⚠️ Kripya pehle apna naam box mein likhein!");
+                return;
+            }
+
+            let baseUrl = window.location.href.split('?')[0]; 
+            let newUrl = baseUrl + "?name=" + encodeURIComponent(userName);
+
+            let whatsappMessage = "🙏 *जय श्री राम* 🙏\n\n" + 
+                                  "Dekho *" + userName + "* ne aapke liye kya bheja hai! Jaldi is blue link par click karke dekho 👉 \n\n" + 
+                                  newUrl;
+
+            let whatsappLink = "https://api.whatsapp.com/send?text=" + encodeURIComponent(whatsappMessage);
+            window.location.href = whatsappLink; 
+        }
+    </script>
+
+</body>
+</html>,
+<script>
+  atOptions = {
+    'key' : 'ad39f76168e0aae9333cf4f56785575a',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/ad39f76168e0aae9333cf4f56785575a/invoke.js"></script>
+<script>
+  atOptions = {
+    'key' : 'ad39f76168e0aae9333cf4f56785575a',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/ad39f76168e0aae9333cf4f56785575a/invoke.js"></script>
